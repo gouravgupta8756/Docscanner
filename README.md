@@ -1,3 +1,68 @@
+# DocScannerApp
+
+Modern React Native CLI document scanner for Android with OCR, PDF generation, history, and sharing.
+
+## Stack
+
+- React Native CLI
+- React Navigation
+- react-native-vision-camera
+- react-native-fs
+- react-native-pdf-lib
+- react-native-share
+- react-native-image-crop-picker
+- tesseract.js
+- AsyncStorage
+
+## Folder Structure
+
+```text
+src/
+ ├── screens/
+ ├── components/
+ ├── navigation/
+ ├── services/
+ ├── utils/
+ ├── hooks/
+ ├── assets/
+ └── constants/
+```
+
+## Install Dependencies
+
+```bash
+npm install
+npm install @react-navigation/native @react-navigation/native-stack react-native-screens react-native-gesture-handler react-native-safe-area-context @react-native-async-storage/async-storage react-native-vision-camera react-native-fs react-native-pdf-lib react-native-share react-native-image-crop-picker tesseract.js
+```
+
+If you are using a clean Android setup, run pods only if you later add iOS support:
+
+```bash
+npx pod-install
+```
+
+## Run Android
+
+```bash
+npm start
+npm run android
+```
+
+## Android Permissions
+
+The app requests:
+
+- Camera
+- Media / storage access
+
+Add the required permissions in `android/app/src/main/AndroidManifest.xml` if they are not already present.
+
+## Notes
+
+- OCR is implemented through `tesseract.js` in a service wrapper.
+- PDF generation saves files locally with `react-native-fs` and `react-native-pdf-lib`.
+- Scan history is persisted with `AsyncStorage`.
+- Dark mode follows the system color scheme.
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
